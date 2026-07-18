@@ -39,7 +39,7 @@ services:
       sh -c "
       npx prisma migrate deploy &&
       node dist/prisma/seed.js &&
-      node dist/../main.js"
+      node dist/src/main.js"
 
   database:
     image: postgres:16-alpine
