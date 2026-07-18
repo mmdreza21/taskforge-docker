@@ -1,0 +1,142 @@
+# ============================
+# OS & Editor Files
+# ============================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.iml
+
+# ============================
+# Environment Files
+# ============================
+.env
+.env.*
+!.env.example
+!.env.Example
+!.env.docker.example
+*.env.local
+*.env.development
+*.env.production
+*.env.test
+
+# ============================
+# Docker
+# ============================
+.env.docker
+!.env.docker.example
+
+# ============================
+# Node / JavaScript
+# ============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ============================
+# Backend (NestJS)
+# ============================
+gamehub-task-manager-api/dist/
+gamehub-task-manager-api/build/
+gamehub-task-manager-api/coverage/
+gamehub-task-manager-api/.env
+gamehub-task-manager-api/.env.local
+gamehub-task-manager-api/.env.production
+
+# Prisma
+gamehub-task-manager-api/prisma/*.db
+gamehub-task-manager-api/prisma/*.sqlite
+gamehub-task-manager-api/prisma/migrations/*.sql
+!gamehub-task-manager-api/prisma/migrations/migration_lock.toml
+
+# ============================
+# Frontend (Nuxt)
+# ============================
+task-manager-nuxt/.nuxt/
+task-manager-nuxt/.output/
+task-manager-nuxt/dist/
+task-manager-nuxt/build/
+task-manager-nuxt/coverage/
+task-manager-nuxt/.env
+task-manager-nuxt/.env.local
+task-manager-nuxt/.env.production
+
+# ============================
+# Logs
+# ============================
+logs/
+*.log
+*.log.*
+
+# ============================
+# Secrets & Keys
+# ============================
+*.pem
+*.key
+*.crt
+*.p12
+
+# ============================
+# Database
+# ============================
+*.db
+*.sqlite
+*.sqlite3
+postgres_data/
+
+# ============================
+# Temporary Files
+# ============================
+tmp/
+temp/
+*.tmp
+*.temp
+*.cache
+
+# ============================
+# Testing
+# ============================
+coverage/
+.nyc_output/
+test-results/
+jest-output/
+
+# ============================
+# Misc
+# ============================
+*.tgz
+*.gz
+*.zip
+*.tar
+.DS_Store
+.ftpconfig
+.ftpasswd
+
+# ============================
+# Backups
+# ============================
+*.bak
+*.backup
+*~
+
+# ============================
+# Project Specific - Backend
+# ============================
+gamehub-task-manager-api/.env.docker
+gamehub-task-manager-api/.env.*.local
+
+# ============================
+# Project Specific - Frontend
+# ============================
+task-manager-nuxt/.env.docker
+task-manager-nuxt/.env.*.local
+task-manager-nuxt/.vercel/
+task-manager-nuxt/.nuxt/

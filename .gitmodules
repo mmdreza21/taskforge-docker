@@ -1,0 +1,6 @@
+[submodule "gamehub-task-manager-api"]
+	path = gamehub-task-manager-api
+	url = https://github.com/yourusername/gamehub-task-manager-api.git
+[submodule "task-manager-nuxt"]
+	path = task-manager-nuxt
+	url = https://github.com/yourusername/task-manager-nuxt.git

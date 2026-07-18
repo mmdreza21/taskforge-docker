@@ -1,0 +1,70 @@
+ 
+
+services:
+  frontend:
+    build: ./task-manager-nuxt
+    
+    ports:
+      - "3000:3000"
+    
+    depends_on:
+      - backend
+    
+    environment:
+      NUXT_PUBLIC_BASEURL: http://localhost:8080
+      NUXT_PUBLIC_PROXY: http://backend:8080/socket.io/**
+
+  backend:
+    build: ./gamehub-task-manager-api
+    ports:
+      - "8080:8080"
+    
+    depends_on:
+      database:
+        condition: service_healthy
+
+    environment:
+      - APP_URL=http://localhost:3000
+      - DATABASE_URL=postgresql://postgres:postgres@database:5432/taskmanager
+      - NODE_ENV=production
+      - PORT=8080
+     
+    env_file:
+    - .env.docker  
+    # volumes:
+    #   - ./gamehub-task-manager-api:/app !! for track the changes
+
+    
+    command: >
+      sh -c "
+      npx prisma migrate deploy &&
+      node dist/prisma/seed.js &&
+      node dist/../main.js"
+
+  database:
+    image: postgres:16-alpine
+    
+    container_name: taskmanager-db
+    
+    ports:
+      - "5432:5432"
+    
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=taskmanager
+    
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    
+    restart: unless-stopped
+    
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d taskmanager"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  postgres_data:
