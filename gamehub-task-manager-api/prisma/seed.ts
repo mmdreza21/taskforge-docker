@@ -12,9 +12,9 @@ export async function seed() {
 
     const dataPath = path.join(
         __dirname,
-        '..',
-        '..',
-        'prisma',
+        // '..',
+        // '..',
+        // 'prisma',
         'seed-data.json',
     );
 
@@ -50,20 +50,7 @@ export async function seed() {
 
         // Create tasks
         for (const taskData of seedData.tasks) {
-            /**
-             * Supports both formats:
-             *
-             * Old:
-             * {
-             *   "user": "john@test.com"
-             * }
-             *
-             * New:
-             * {
-             *   "creator": "admin@test.com",
-             *   "assignee": "john@test.com"
-             * }
-             */
+
 
             const creator =
                 users[taskData.creator] ??
@@ -103,3 +90,5 @@ export async function seed() {
         await prisma.$disconnect();
     }
 }
+
+seed()
